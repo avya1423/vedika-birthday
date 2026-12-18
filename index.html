@@ -1,0 +1,692 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रथम जन्मोत्सव समारोह | Vedika Prakash</title>
+  <meta name="description" content="स्नेह निमंत्रण - वेदिका प्रकाश (Vedika Prakash) के प्रथम जन्मोत्सव समारोह में आप सपरिवार सादर आमंत्रित हैं। दिनांक 01 जनवरी 2027, शुक्रवार।" />
+
+  <!-- Google Fonts with Graceful Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --ivory: #FFF8EE;
+      --ivory-deep: #F5E9D3;
+      --cream-card: #FFFDF9;
+      --maroon: #6B1626;
+      --maroon-bright: #8C1D32;
+      --maroon-dark: #4A0D18;
+      --gold: #C59636;
+      --gold-light: #E5C16A;
+      --gold-pale: #F6E2A3;
+      --gold-dark: #9B7121;
+      --rose-soft: #F3D5D8;
+      --espresso: #3A1F1F;
+      --espresso-muted: #664444;
+      --shadow-royal: 0 20px 55px rgba(74, 13, 24, 0.22), 0 6px 18px rgba(197, 150, 54, 0.16);
+      --shadow-card: 0 10px 30px rgba(107, 22, 38, 0.10);
+      --font-devanagari: 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', system-ui, sans-serif;
+      --font-display-hi: 'Rozha One', 'Yatra One', 'Noto Sans Devanagari', serif;
+      --font-title-hi: 'Yatra One', 'Rozha One', 'Noto Sans Devanagari', serif;
+      --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-devanagari);
+      color: var(--espresso);
+      background-color: #EFE1C8;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(246, 226, 163, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(140, 29, 50, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(197, 150, 54, 0.025) 0px, rgba(197, 150, 54, 0.025) 2px, transparent 2px, transparent 10px);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.lang-en {
+      font-family: var(--font-serif);
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    /* Utility Classes */
+    .hidden { display: none !important; }
+    .gold-text {
+      background: linear-gradient(135deg, #9B7121 0%, #D9B052 35%, #F6E2A3 55%, #C59636 75%, #8C6218 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .maroon-gold-foil {
+      background: linear-gradient(135deg, #6B1626 0%, #8C1D32 35%, #C59636 65%, #6B1626 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: foilShimmer 6s linear infinite;
+    }
+
+    @keyframes foilShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ==========================================================================
+       2. FLOATING CONTROLS (TOP BAR)
+       ========================================================================== */
+    .floating-controls {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(197, 150, 54, 0.75);
+      background: rgba(255, 248, 238, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--maroon);
+      font-family: var(--font-devanagari);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(107, 22, 38, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ctrl-pill:hover {
+      transform: translateY(-2px);
+      background: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(107, 22, 38, 0.2);
+    }
+
+    .ctrl-pill:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-pill.active {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-bright));
+      color: var(--gold-pale);
+      border-color: var(--gold-light);
+    }
+
+    .ctrl-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    /* Music Equalizer Bars */
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .music-bars span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .ctrl-pill.playing .music-bars span:nth-child(1) { animation: barBounce 0.7s ease-in-out infinite alternate; }
+    .ctrl-pill.playing .music-bars span:nth-child(2) { animation: barBounce 0.55s ease-in-out 0.15s infinite alternate; }
+    .ctrl-pill.playing .music-bars span:nth-child(3) { animation: barBounce 0.65s ease-in-out 0.3s infinite alternate; }
+
+    @keyframes barBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* ==========================================================================
+       3. ROYAL CARD FRAME & ORNATE CORNERS
+       ========================================================================== */
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 12px 40px;
+    }
+
+    .royal-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(ellipse at top center, rgba(246, 226, 163, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom center, rgba(243, 213, 216, 0.28) 0%, transparent 60%);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow-royal);
+      overflow: hidden;
+    }
+
+    .royal-border-outer {
+      position: relative;
+      border: 2.5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    .royal-border-inner {
+      position: relative;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 36px 22px 30px;
+      text-align: center;
+      background: rgba(255, 252, 245, 0.6);
+    }
+
+    /* Corner Filigree SVGs */
+    .corner-ornament {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .corner-tl { top: 4px; left: 4px; }
+    .corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .corner-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+    /* ==========================================================================
+       4. COVER SCREEN (ROYAL ENVELOPE REVEAL)
+       ========================================================================== */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at center, rgba(140, 29, 50, 0.14) 0%, rgba(239, 225, 200, 0.98) 70%);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+      overflow-y: auto;
+    }
+
+    #cover-screen.cover-opened {
+      opacity: 0;
+      transform: scale(1.06) translateY(-18px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-card {
+      max-width: 540px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .ganesh-blessing {
+      font-family: var(--font-devanagari);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .ganesh-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(107, 22, 38, 0.18));
+    }
+
+    .cover-subtitle-top {
+      font-family: var(--font-title-hi);
+      font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+      color: var(--maroon);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    .cover-main-title {
+      font-family: var(--font-display-hi);
+      font-size: clamp(2.4rem, 8.5vw, 3.6rem);
+      color: var(--maroon);
+      line-height: 1.08;
+      margin: 4px 0 8px;
+      text-shadow: 0 2px 0 rgba(229, 193, 106, 0.55);
+    }
+
+    .cover-samaroh {
+      font-family: var(--font-title-hi);
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      color: var(--maroon-bright);
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+    }
+
+    /* Decorative Date Divider */
+    .date-ribbon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-top: 2px solid var(--maroon);
+      border-bottom: 2px solid var(--maroon);
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: clamp(0.98rem, 3.5vw, 1.15rem);
+      margin: 6px auto 20px;
+      position: relative;
+      background: linear-gradient(90deg, transparent, rgba(246, 226, 163, 0.35), transparent);
+    }
+
+    .date-ribbon::before,
+    .date-ribbon::after {
+      content: "✦";
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    /* Guest Box (Traditional Printed Card Style) */
+    .guest-box {
+      position: relative;
+      max-width: 390px;
+      margin: 0 auto 22px;
+      padding: 16px 20px 18px;
+      border: 2px solid var(--maroon);
+      border-radius: 38px 38px 38px 38px / 48px 48px 48px 48px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF5E4 100%);
+      box-shadow: inset 0 0 0 3px rgba(197, 150, 54, 0.25), 0 6px 16px rgba(107, 22, 38, 0.08);
+      text-align: left;
+    }
+
+    .guest-box-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .guest-name-display {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--espresso);
+      border-bottom: 1.5px dotted var(--maroon);
+      padding: 4px 2px 6px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+
+    /* Wax-Seal Open Invitation Button */
+    .open-btn-wrap {
+      margin: 10px 0 14px;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 25%, #A6263D 0%, #6B1626 70%, #4A0D18 100%);
+      color: var(--gold-pale);
+      font-family: var(--font-devanagari);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(107, 22, 38, 0.38), inset 0 1px 0 rgba(246, 226, 163, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 32px rgba(107, 22, 38, 0.48), inset 0 1px 0 rgba(246, 226, 163, 0.75);
+      animation: none;
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(107, 22, 38, 0.38), 0 0 0 0 rgba(197, 150, 54, 0.55); }
+      50% { box-shadow: 0 12px 30px rgba(107, 22, 38, 0.45), 0 0 0 10px rgba(197, 150, 54, 0); }
+    }
+
+    .cover-sneh-badge {
+      font-family: var(--font-title-hi);
+      font-size: 1.25rem;
+      color: var(--maroon);
+      margin-top: 8px;
+      opacity: 0.92;
+    }
+
+    /* Floating SVG Balloons on Cover */
+    .floating-balloons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .balloon-svg {
+      position: absolute;
+      width: 58px;
+      opacity: 0.88;
+      animation: floatBalloon 5.5s ease-in-out infinite alternate;
+    }
+    .b-left-1 { top: 88px; left: -10px; animation-duration: 5.2s; }
+    .b-left-2 { top: 150px; left: 20px; width: 42px; animation-duration: 6.4s; animation-delay: 0.6s; }
+    .b-right-1 { top: 88px; right: -10px; animation-duration: 5.8s; animation-delay: 0.3s; }
+    .b-right-2 { top: 150px; right: 20px; width: 42px; animation-duration: 6.1s; animation-delay: 1s; }
+
+    @keyframes floatBalloon {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    /* ==========================================================================
+       5. INSIDE MAIN INVITATION SECTIONS
+       ========================================================================== */
+    #main-invitation {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    #main-invitation.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .happy-birthday-banner {
+      margin: 8px auto 10px;
+      position: relative;
+    }
+
+    .hb-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 9vw, 3.8rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #8C1D32 0%, #C59636 45%, #6B1626 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(197, 150, 54, 0.25));
+    }
+
+    .hb-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--maroon), var(--maroon-bright));
+      color: var(--gold-pale);
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold-light);
+    }
+
+    /* Interactive Animated Birthday Cake SVG */
+    .cake-interactive {
+      width: 148px;
+      height: 148px;
+      margin: 8px auto 6px;
+      cursor: pointer;
+      display: inline-block;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .cake-interactive:hover {
+      transform: scale(1.06);
+    }
+    .cake-interactive:active {
+      transform: scale(0.95);
+    }
+    .cake-hint {
+      font-size: 0.78rem;
+      color: var(--espresso-muted);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .flame-glow {
+      transform-origin: center bottom;
+      animation: flicker 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.1) rotate(-1deg); opacity: 0.9; }
+    }
+
+    /* Gold Ornamental Divider */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      max-width: 340px;
+    }
+    .ornate-divider .line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--maroon));
+    }
+    .ornate-divider .line.right {
+      background: linear-gradient(90deg, var(--maroon), var(--gold), transparent);
+    }
+    .ornate-divider .diamond {
+      color: var(--maroon);
+      font-size: 0.95rem;
+    }
+
+    /* Invitation Letter Copy */
+    .salutation {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .invite-lead {
+      font-size: clamp(1.02rem, 3.2vw, 1.14rem);
+      line-height: 1.75;
+      color: var(--espresso);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .birthday-star-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.85rem, 10vw, 4.3rem);
+      line-height: 1.15;
+      margin: 10px auto 2px;
+      padding: 0 8px;
+    }
+
+    .birthday-star-hi {
+      font-family: var(--font-title-hi);
+      font-size: 1.15rem;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .parents-line {
+      font-size: clamp(0.98rem, 3vw, 1.08rem);
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 12px;
+    }
+
+    /* Personalized Guest Banner Inside */
+    .inside-guest-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(246, 226, 163, 0.35);
+      border: 1px dashed var(--gold-dark);
+      color: var(--maroon);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Event Details Royal Card */
+    .event-details-box {
+      margin: 22px auto;
+      padding: 20px 18px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FAF0DD 100%);
+      border: 1.8px solid var(--gold);
+      box-shadow: var(--shadow-card);
+      max-width: 520px;
+      position: relative;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .detail-item {
+      padding: 8px 10px;
+      border-bottom: 1px dashed rgba(197, 150, 54, 0.45);
+    }
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .detail-value {
+      font-size: clamp(1.04rem, 3.4vw, 1.18rem);
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.45;
+    }
+
+    /* Live Countdown Timer */
+    .countdown-section {
+      margin: 24px auto;
+      max-width: 500px;
+    }
+
+    .section-heading {
+      font-family: var(--font-title-hi);
+      font-size: 1.25rem;
+      color: var(--maroon);
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-card {
+      background: linear-gradient(180deg, var(--maroon-bright) 0%, var(--maroon) 100%);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 12px;
+      padding: 12px 6px;
+      box-shadow: 0 6px 16px rgba(107, 22, 38, 0.18);
+    }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 5vw, 2rem);
+      font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-size: 0.78rem;
+      color: rgba(255, 248, 238, 0.92);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .countdown-celebrate {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-bright));
+      color: var(--gold-pale);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 2px solid var(--gold-light);
+    }
+
+    /* Action Buttons Row */
+    .action
